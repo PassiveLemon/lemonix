@@ -60,7 +60,6 @@
     irqbalance.enable = true;
     gvfs.enable = true;
     devmon.enable = true;
-    journald.extraConfig = "SystemMaxUse=1G";
   };
 
   security = {

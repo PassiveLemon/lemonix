@@ -64,7 +64,6 @@ in
         "zswap.compressor=lz4"
         "zswap.shrinker_enabled=1"
       ];
-      initrd.systemd.enable = mkIf cfg.swap.zswap.enable true;
     };
 
     swapDevices = mkIf (cfg.swap.enable && (cfg.swap.device == "/var/lib/swapfile")) [

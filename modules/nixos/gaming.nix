@@ -30,7 +30,7 @@ in
         };
         wivrn = {
           enable = true;
-          package = pkgs.nixpkgs-xr.wivrn.override { cudaSupport = true; };
+          package = pkgs.wivrn.override { cudaSupport = true; };
           openFirewall = false;
           autoStart = true;
           highPriority = true;
@@ -42,7 +42,7 @@ in
           config = {
             enable = true;
             json = {
-              application = pkgs.nixpkgs-xr.wayvr;
+              application = pkgs.wayvr;
               # openvr-compat-path = "${pkgs.nixpkgs-xr.vapor}/lib/VapoR";
             };
           };
