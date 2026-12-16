@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }: {
   home.packages = with pkgs; [
     tym
-    nh eza bat comma fend
+    nh eza bat fend
   ];
 
   programs = {

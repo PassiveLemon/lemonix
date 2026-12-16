@@ -11,19 +11,11 @@
     };
     kernelModules = [ "iwlwifi" ];
     kernelParams = [
-      "mem_sleep_default=deep"
-      "nmi_watchdog=0"
       "quiet"
       "splash"
-      "systemd.show_status=auto"
-      "rd.udev.log_level=3"
-      "tsc=reliable"
-      "clocksource=tsc"
-      "hpet=disable"
     ];
     plymouth.enable = true;
     consoleLogLevel = 0;
-    initrd.verbose = false;
   };
 
   networking = {
@@ -43,14 +35,9 @@
       uid = 1100;
       home = "/home/lemon";
       hashedPassword = "$6$cVhBvZ0RiacmsWNS$4vT6O9R9Bo62kXCQVBSsqVtbpiNbwuI6Eb4fE.2.EVYGuoNEjy16ZWwZfHom6JQSOau20K92U3sZjbPo07XSa.";
-      extraGroups = [
-        "wheel"
-        "librepods"
-      ];
+      extraGroups = [ "wheel" ];
       isNormalUser = true;
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXRE/wC3EAMvJiRIpWv/Rl1+UfwmxF0p8M+YpUkelmU lemon@aluminum"
-      ];
+      openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXRE/wC3EAMvJiRIpWv/Rl1+UfwmxF0p8M+YpUkelmU lemon@aluminum" ];
     };
   };
 
@@ -98,20 +85,16 @@
 
   powerManagement.powertop.enable = true;
 
-  systemd = {
-    services.wifi-reset = {
-      description = "Fix WiFi after hibernation";
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStartPre = "/run/current-system/sw/bin/sleep 5";
-      };
-      script = ''
-        systemctl restart NetworkManager
-      '';
-      wantedBy = [ "post-resume.target" ];
-      after = [ "post-resume.target" ];
-      path = [ pkgs.systemd ];
+  systemd.services.wifi-reset = {
+    description = "Fix WiFi after hibernation";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStartPre = "/run/current-system/sw/bin/sleep 5";
     };
+    script = "systemctl restart NetworkManager";
+    wantedBy = [ "post-resume.target" ];
+    after = [ "post-resume.target" ];
+    path = [ pkgs.systemd ];
   };
 
   nix.settings = {

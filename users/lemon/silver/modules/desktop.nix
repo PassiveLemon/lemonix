@@ -30,23 +30,19 @@
     rofi.settings.dpi = config.programs.autorandr.profiles."Default".config."DP-0".dpi;
   };
 
-  services = {
-    easyeffects.enable = true;
-  };
+  services.easyeffects.enable = true;
 
-  systemd = {
-    user.services.nimpad =  {
-      Unit = {
-        Description = "Nimpad";
-        Wants = [ "graphical-session-pre.target" ];
-        After = [ "graphical-session-pre.target" ];
-      };
-      Install.WantedBy = [ "graphical-session.target" ];
-      Service = {
-        ExecStart = "${lib.getExe pkgs.lemonake.nimpad} -p=/dev/serial/by-id/usb-Arduino_LLC_Arduino_Micro-if00";
-        Restart = "on-failure";
-        RestartSec = 5;
-      };
+  systemd.user.services.nimpad =  {
+    Unit = {
+      Description = "Nimpad";
+      Wants = [ "graphical-session-pre.target" ];
+      After = [ "graphical-session-pre.target" ];
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+    Service = {
+      ExecStart = "${lib.getExe pkgs.lemonake.nimpad} -p=/dev/serial/by-id/usb-Arduino_LLC_Arduino_Micro-if00";
+      Restart = "on-failure";
+      RestartSec = 5;
     };
   };
 }

@@ -4,11 +4,7 @@ let
   cfg = config.lemonix.bluetooth;
 in
 {
-  options = {
-    lemonix.bluetooth = {
-      enable = mkEnableOption "bluetooth";
-    };
-  };
+  options.lemonix.bluetooth.enable = mkEnableOption "bluetooth";
 
   config = mkIf cfg.enable {
     services.blueman.enable = true;

@@ -1,4 +1,6 @@
-{ lib, pkgs, ... }: {
+{ inputs, lib, pkgs, ... }: {
+  imports = [ inputs.nix-index-database.nixosModules.default ];
+
   boot = {
     loader = {
       efi.canTouchEfiVariables = true;
@@ -13,6 +15,10 @@
         consoleMode = "auto";
         configurationLimit = 50;
       };
+    };
+    tmp = {
+      useTmpfs = true;
+      cleanOnBoot = true;
     };
     kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
   };
@@ -34,28 +40,20 @@
       nano htop fastfetch smartmontools
     ];
     sessionVariables = {
+      XDG_CACHE_HOME = "$HOME/.cache";
       XDG_CONFIG_HOME = "$HOME/.config";
       XDG_DATA_HOME = "$HOME/.local/share";
       XDG_STATE_HOME = "$HOME/.local/state";
-      XDG_CACHE_HOME = "$HOME/.cache";
     };
-    shells = with pkgs; [ bashInteractive ];
   };
+
+  programs.nix-index-database.comma.enable = true;
 
   services = {
     resolved.enable = true;
     udisks2 = {
       enable = true;
       mountOnMedia = true;
-    };
-    earlyoom = {
-      enable = true;
-      freeSwapThreshold = 5;
-      freeMemThreshold = 5;
-      enableNotifications = true;
-      extraArgs = [
-        "-g" "--avoid" "'^(X|.awesome-wrappe|pipewire|tym|lite-xl)$'"
-      ];
     };
     irqbalance.enable = true;
     gvfs.enable = true;
@@ -76,6 +74,7 @@
       enableUserSlices = true;
     };
     services = {
+      nix-daemon.environment.TMPDIR = "/var/tmp";
       # Workarounds for problematic services
       NetworkManager-wait-online.enable = false;
       cups-browsed.serviceConfig.TimeoutStopSec = 10;
@@ -90,13 +89,6 @@
     info.enable = false;
     doc.enable = false;
     dev.enable = false;
-  };
-
-  # Experimental
-  boot.tmp.useTmpfs = true;
-  boot.tmp.cleanOnBoot = true;
-  systemd.services.nix-daemon = {
-    environment.TMPDIR = "/var/tmp";
   };
 
   nix = {

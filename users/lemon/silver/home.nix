@@ -7,16 +7,11 @@
 
   home.stateVersion = "26.05"; # Don't change unless you know what you are doing
 
-  xdg.configFile = {
-    "." = {
-      source = ./home/.config;
-      recursive = true;
-    };
+  xdg.configFile."." = {
+    source = ./home/.config;
+    recursive = true;
   };
 
-  nixpkgs = {
-    config.permittedInsecurePackages = [
-    ];
-  };
+  nixpkgs.config.permittedInsecurePackages = [ ];
 }
 

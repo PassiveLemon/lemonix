@@ -29,9 +29,7 @@ in {
     xclicker zenity
   ];
 
-  services = {
-    autorandr.enable = true;
-  };
+  services.autorandr.enable = true;
 
   programs = {
     autorandr.enable = true;
@@ -211,16 +209,14 @@ in {
     };
   };
 
-  xdg = {
-    desktopEntries ={
-      "TILP" = {
-        name = "TILP";
-        exec = "${lib.getExe pkgs.lemonake.tilp2-git}";
-      };
-      "CEmu" = {
-        name = "CEmu";
-        exec = "${lib.getExe pkgs.cemu-ti}";
-      };
+  xdg.desktopEntries = {
+    "TILP" = {
+      name = "TILP";
+      exec = "${lib.getExe pkgs.lemonake.tilp2-git}";
+    };
+    "CEmu" = {
+      name = "CEmu";
+      exec = "${lib.getExe pkgs.cemu-ti}";
     };
   };
 }

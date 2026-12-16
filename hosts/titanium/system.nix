@@ -23,14 +23,6 @@
       "video=vesafb:off"
       "video=efifb:off"
     ];
-    blacklistedKernelModules = [
-      "nouveau"
-      "nvidia"
-      "nvidia_drm"
-      "nvidia_modeset"
-      "drm_kms_helper"
-      "drm"
-    ];
     swraid = {
       enable = true;
       mdadmConf = ''
@@ -40,7 +32,7 @@
           name = "mdadm-discord-webhook";
           text = ''
             DISCORD_WEBHOOK_URL=$(cat ${config.age.secrets.discordWebhook.path})
-            ${builtins.readFile ./webhook.sh}
+            ${lib.readFile ./webhook.sh}
           '';
           meta = with lib; {
             license = licenses.mit;
@@ -54,44 +46,32 @@
   networking = {
     hostName = "titanium";
     enableIPv6 = false;
-    networkmanager = {
-      ensureProfiles.profiles = {
-        "enp6s0" = {
-          connection = {
-            id = "enp6s0";
-            type = "ethernet";
-            interface-name = "enp6s0";
-          };
-          ipv4 = {
-            method = "manual";
-            address1 = "192.168.1.11/24";
-            dns = "192.168.1.1;";
-            dns-search = "~.;~passivelemon.net;~passivelemon.com;";
-          };
-          ipv6 = {
-            method = "disabled";
-          };
-        };
+    networkmanager.ensureProfiles.profiles."enp6s0" = {
+      connection = {
+        id = "enp6s0";
+        type = "ethernet";
+        interface-name = "enp6s0";
       };
+      ipv4 = {
+        method = "manual";
+        address1 = "192.168.1.11/24";
+        dns = "192.168.1.1;";
+        dns-search = "~.;~passivelemon.net;~passivelemon.com;";
+      };
+      ipv6.method = "disabled";
     };
-    firewall = {
-      # Syncthing UI
-      allowedTCPPorts = [ 8384 ];
-      allowedUDPPorts = [ 8384 ];
-    };
+    firewall.allowedTCPPorts = [
+      8384 # Syncthing UI
+    ];
   };
 
   users.users = {
     "root" = {
       home = "/root";
       hashedPassword = "!";
-      extraGroups = [
-        "docker-management" "borg-management"
-      ];
+      extraGroups = [ "docker-management" "borg-management" ];
       # The first key is just the users public key for easy reference.
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGCBA9bX/zAfV04lQXGPPL+f24qD+MrX7zDt+odiE0pI root@titanium"
-      ];
+      openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGCBA9bX/zAfV04lQXGPPL+f24qD+MrX7zDt+odiE0pI root@titanium" ];
     };
     "lemon" = {
       uid = 1100;
@@ -105,15 +85,6 @@
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINxpX0Uf3Bf1lSSCxvX+oTRsHD1tkBPWYzYFjSRqZ/MK lemon@titanium"
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDHteP0JhNBJOlom+X8PY8s0FXPdUY4VcV6PgPPzXIKi lemon@silver"
-      ];
-    };
-    "monitor" = {
-      uid = 1101;
-      home = "/home/monitor";
-      hashedPassword = "$6$8UYgx2knIzubEIcf$mPKCPdVJ0w5IU/hzNuz8kt0liDPOjxqZgE/DC4s6zY1biKeV3maGJo2jixjAfnkvYOXAWqgLe4N61h91cybSw/";
-      isNormalUser = true;
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA2BjYf5UkUCNgSo/z/7/lqCKtaenbeaFHI1GGdkj/ry monitor@titanium"
       ];
     };
   };

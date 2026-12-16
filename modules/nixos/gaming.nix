@@ -4,18 +4,14 @@ let
   cfg = config.lemonix.gaming;
 in
 {
-  options = {
-    lemonix.gaming = {
-      enable = mkEnableOption "gaming modules";
-      desktop.enable = mkEnableOption "desktop gaming";
-      vr.enable = mkEnableOption "vr gaming";
-      streaming.enable = mkEnableOption "game streaming";
-    };
+  options.lemonix.gaming = {
+    enable = mkEnableOption "gaming modules";
+    desktop.enable = mkEnableOption "desktop gaming";
+    vr.enable = mkEnableOption "vr gaming";
+    streaming.enable = mkEnableOption "game streaming";
   };
 
-  imports = [
-    inputs.lemonake.nixosModules.autoadb
-  ];
+  imports = [ inputs.lemonake.nixosModules.autoadb ];
 
   config = mkIf cfg.enable (mkMerge [
     (mkIf cfg.desktop.enable { })

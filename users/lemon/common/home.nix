@@ -23,6 +23,7 @@
     allowUnfree = true;
     allowUnfreePredicate = (_: true);
   };
+
   news.display = "silent";
   manual.manpages.enable = false;
 }

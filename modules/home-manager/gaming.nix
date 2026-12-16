@@ -25,11 +25,9 @@ in
       ];
 
       xdg = {
-        dataFile = {
-          "Steam/compatibilitytools.d/proton-ge" = {
-            source = "${pkgs.proton-ge-bin.steamcompattool}";
-            recursive = true;
-          };
+        dataFile."Steam/compatibilitytools.d/proton-ge" = {
+          source = "${pkgs.proton-ge-bin.steamcompattool}";
+          recursive = true;
         };
         mimeApps.defaultApplications = {
           "x-scheme-handler/gdlauncher" = "gdlauncher.desktop";
@@ -56,16 +54,12 @@ in
 
       # WiVRn manages OpenXR and OpenVR runtimes
 
-      systemd.user.tmpfiles.rules = [
-        "L /home/lemon/Pictures/VRChat - - - - /home/lemon/.steam/steam/steamapps/compatdata/438100/pfx/drive_c/users/steamuser/Pictures/VRChat"
-      ];
+      systemd.user.tmpfiles.rules = [ "L /home/lemon/Pictures/VRChat - - - - /home/lemon/.steam/steam/steamapps/compatdata/438100/pfx/drive_c/users/steamuser/Pictures/VRChat" ];
 
       xdg = {
-        dataFile = {
-          "Steam/compatibilitytools.d/proton-ge-rtsp" = {
-            source = "${pkgs.nixpkgs-xr.proton-ge-rtsp-bin.steamcompattool}";
-            recursive = true;
-          };
+        dataFile."Steam/compatibilitytools.d/proton-ge-rtsp" = {
+          source = "${pkgs.nixpkgs-xr.proton-ge-rtsp-bin.steamcompattool}";
+          recursive = true;
         };
         mimeApps.defaultApplications = {
           "x-scheme-handler/beatsaver" = "BeatSaberModManager-url-beatsaver.desktop";

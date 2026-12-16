@@ -62,9 +62,7 @@ in
         }
       ];
     };
-    configFile = {
-      "mimeapps.list".force = true;
-    };
+    configFile."mimeapps.list".force = true;
     desktopEntries = {
       "tym-daemon" = {
         name = "tym(daemon)";

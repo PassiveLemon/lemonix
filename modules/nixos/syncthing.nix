@@ -4,11 +4,7 @@ let
   cfg = config.lemonix.syncthing;
 in
 {
-  options = {
-    lemonix.syncthing = {
-      enable = mkEnableOption "syncthing";
-    };
-  };
+  options.lemonix.syncthing.enable = mkEnableOption "syncthing";
 
   config = mkIf cfg.enable {
     services.syncthing = {

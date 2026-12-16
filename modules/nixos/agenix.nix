@@ -4,15 +4,9 @@ let
   cfg = config.lemonix.agenix;
 in
 {
-  options = {
-    lemonix.agenix = {
-      enable = mkEnableOption "agenix";
-    };
-  };
+  options.lemonix.agenix.enable = mkEnableOption "agenix";
 
-  imports = [
-    inputs.agenix.nixosModules.default
-  ];
+  imports = [ inputs.agenix.nixosModules.default ];
 
   config = mkIf cfg.enable {
     environment.systemPackages = [ pkgs.agenix.default ];

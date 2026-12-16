@@ -18,38 +18,29 @@
   networking = {
     hostName = "silver";
     enableIPv6 = false;
-    networkmanager.ensureProfiles.profiles = {
-      "eno1" = {
-        connection = {
-          id = "eno1";
-          type = "ethernet";
-          interface-name = "eno1";
-        };
-        ipv4 = {
-          method = "manual";
-          address1 = "192.168.1.10/24";
-          dns = "192.168.1.1;";
-          dns-search = "~.;~passivelemon.net;~passivelemon.com;";
-        };
-        ipv6 = {
-          method = "disabled";
-        };
+    networkmanager.ensureProfiles.profiles."eno1" = {
+      connection = {
+        id = "eno1";
+        type = "ethernet";
+        interface-name = "eno1";
       };
+      ipv4 = {
+        method = "manual";
+        address1 = "192.168.1.10/24";
+        dns = "192.168.1.1;";
+        dns-search = "~.;~passivelemon.net;~passivelemon.com;";
+      };
+      ipv6.method = "disabled";
     };
   };
-  
 
   users.users = {
     "root" = {
       home = "/root";
       hashedPassword = "!";
-      extraGroups = [
-        "docker-management" "borg-management"
-      ];
+      extraGroups = [ "docker-management" "borg-management" ];
       # The first key is just the users public key for easy reference.
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPbedW5DDGCzGpbym2f0Ex+efnyfzFfHRPAhDFY9ZI5K root@silver"
-      ];
+      openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPbedW5DDGCzGpbym2f0Ex+efnyfzFfHRPAhDFY9ZI5K root@silver" ];
     };
     "lemon" = {
       uid = 1100;
@@ -66,13 +57,6 @@
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXRE/wC3EAMvJiRIpWv/Rl1+UfwmxF0p8M+YpUkelmU lemon@aluminum"
       ];
     };
-    "monitor" = {
-      uid = 1101;
-      home = "/home/monitor";
-      hashedPassword = "$6$0XNvp3iEh8YJqrVr$43U1A.yN9kdw4CZJ9YpJYuEzyUzLYbOWIIDpK54bJdlhaXMl5P0Y3eicO/MEZSKBGQpTfzlFDVQFesIRKHLXN0";
-      isNormalUser = true;
-      openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII7MCTB+V/YSqbRZIWlAsh5uPAfBToG3Pg8JsYgnIKg2 monitor@silver" ];
-    };
   };
 
   environment.systemPackages = with pkgs; [
@@ -83,27 +67,25 @@
     uinput.enable = true;
     nvidia = {
       open = true;
-      package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
-        version = "615.78.08";
-        sha256_64bit = "sha256-Pj9t3cLudnoIGFMAr3vjyyhuznZpjS3eNSRZl4LQf/4=";
-        sha256_aarch64 = "sha256-UHYBE1AYHoGgMfD9AS/jX+S+N8eCDWUft6qolK9Eejc=";
-        openSha256 = "sha256-HBINiOjL0ZJLIAJeNIBYHBnwgUXtNwPPtnFpAI1YwF4=";
-        settingsSha256 = "sha256-inDRpG02sdDgHmlqgu/DsgK8OFdOt1fZIYyXdhlGC/c=";
-        persistencedSha256 = "sha256-RzeR6Ldct6MUxjnXRyThdh5Y3jjMehTVg85MtwuWNX4=";
-      };
+      # package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+      #   version = "615.78.08";
+      #   sha256_64bit = "sha256-Pj9t3cLudnoIGFMAr3vjyyhuznZpjS3eNSRZl4LQf/4=";
+      #   sha256_aarch64 = "sha256-UHYBE1AYHoGgMfD9AS/jX+S+N8eCDWUft6qolK9Eejc=";
+      #   openSha256 = "sha256-HBINiOjL0ZJLIAJeNIBYHBnwgUXtNwPPtnFpAI1YwF4=";
+      #   settingsSha256 = "sha256-inDRpG02sdDgHmlqgu/DsgK8OFdOt1fZIYyXdhlGC/c=";
+      #   persistencedSha256 = "sha256-RzeR6Ldct6MUxjnXRyThdh5Y3jjMehTVg85MtwuWNX4=";
+      # };
       modesetting.enable = true;
       powerManagement.enable = true;
     };
   };
 
-  systemd = {
-    tmpfiles.rules = [
-      "z /data 775 root root - -"
-      "z /data/NVMESABRENT 775 root users - -"
-      "z /data/HDDSEAGATE 775 root users - -"
-      "z /data/HDDTOSHIBA 770 root borg-management - -"
-    ];
-  };
+  systemd.tmpfiles.rules = [
+    "z /data 775 root root - -"
+    "z /data/NVMESABRENT 775 root users - -"
+    "z /data/HDDSEAGATE 775 root users - -"
+    "z /data/HDDTOSHIBA 770 root borg-management - -"
+  ];
 
   nixpkgs.config.cudaSupport = true;
 

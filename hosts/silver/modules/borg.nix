@@ -77,11 +77,9 @@
       "Z /data/HDDSEAGATE/BorgBackups 750 borg borg-management - -"
       "z /data/HDDSEAGATE/BorgMount 750 borg borg-management - -"
     ];
-    services.borgbackup-job-docker-onsite = {
-      serviceConfig = {
-        ExecStartPre = "${pkgs.docker}/bin/docker compose -f /home/lemon/Documents/GitHub/lemocker/silver/docker-compose.yml stop";
-        ExecStopPost = "-${pkgs.docker}/bin/docker compose -f /home/lemon/Documents/GitHub/lemocker/silver/docker-compose.yml start";
-      };
+    services.borgbackup-job-docker-onsite.serviceConfig = {
+      ExecStartPre = "${pkgs.docker}/bin/docker compose -f /home/lemon/Documents/GitHub/lemocker/silver/docker-compose.yml stop";
+      ExecStopPost = "-${pkgs.docker}/bin/docker compose -f /home/lemon/Documents/GitHub/lemocker/silver/docker-compose.yml start";
     };
   };
 }

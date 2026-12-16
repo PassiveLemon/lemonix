@@ -18,6 +18,7 @@
   # Pub: NM3ZERLgd7ag9kcwMoQYszeBTUp+OMmUSGDN5lwWO6I=
   services.nix-serve = {
     enable = true;
+    package = pkgs.nix-serve-ng;
     openFirewall = true;
     secretKeyFile = config.age.secrets.nixServeKey.path;
   };

@@ -1,17 +1,13 @@
 { config, lib, ... }:
 let
-  inherit (lib) mkIf mkEnableOption mkForce;
+  inherit (lib) mkIf mkEnableOption mkMerge mkForce;
   cfg = config.lemonix;
 in
 {
-  options = {
-    lemonix = {
-      system = {
-        mobile.enable = mkEnableOption "mobile configuration";
-        hibernation.enable = mkEnableOption "hibernation configuration";
-        headless.enable = mkEnableOption "headless configuration";
-      };
-    };
+  options.lemonix.system = {
+    mobile.enable = mkEnableOption "mobile configuration";
+    hibernation.enable = mkEnableOption "hibernation configuration";
+    headless.enable = mkEnableOption "headless configuration";
   };
 
   imports = [
@@ -25,19 +21,31 @@ in
     ./tailscale.nix
   ];
 
-  config = {
-    warnings = mkIf (cfg.system.hibernation.enable && !cfg.swap.enable) [
-      "lemonix: Hibernation is enabled but swap is not. Hibernation will not work."
-    ];
-  
-    systemd.services = mkIf cfg.system.mobile.enable {
-      nix-gc.unitConfig.ConditionACPower = true;
-      nix-optimize.unitConfig.ConditionACPower = true;
-    };
+  config = mkMerge [
+    (mkIf cfg.system.mobile.enable {
+      systemd.services = {
+        nix-gc.unitConfig.ConditionACPower = true;
+        nix-optimize.unitConfig.ConditionACPower = true;
+      };
+    })
+    (mkIf cfg.system.headless.enable {
+      boot.blacklistedKernelModules = [
+        "nvidia"
+        "nvidiafb"
+        "nvidia-drm"
+        "nvidia-uvm"
+        "nvidia-modeset"
+        "nouveau"
+        "nova_core"
+      ];
 
-    services.xserver = mkIf cfg.system.headless.enable {
-      enable = mkForce false;
-    };
-  };
+      hardware.graphics.enable = mkForce false;
+
+      services.xserver = {
+        enable = mkForce false;
+        videoDrivers = mkForce [ ];
+      };
+    })
+  ];
 }
 

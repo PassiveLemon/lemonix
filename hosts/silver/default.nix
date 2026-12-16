@@ -26,10 +26,6 @@
     swap = {
       enable = true;
       size = 32;
-      zswap = {
-        enable = true;
-        memoryPercent = 25;
-      };
     };
     syncthing.enable = true;
     tailscale.enable = true;

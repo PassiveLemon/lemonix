@@ -18,17 +18,13 @@
       hashedPassword = "!";
       extraGroups = [ "docker-management" ];
       isNormalUser = true;
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINQ7D6y618TGPHBbKGP0YJJxjdFLSaJ4aBdsEIs6z0Fl docker@titanium"
-      ];
+      openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINQ7D6y618TGPHBbKGP0YJJxjdFLSaJ4aBdsEIs6z0Fl docker@titanium" ];
     };
   };
 
   services.nfs.server = {
     enable = true;
-    exports = ''
-      /export/data 192.168.1.10(rw,sync)
-    '';
+    exports = "/export/data 192.168.1.10(rw,sync)";
   };
 
   fileSystems."/export/data" = {

@@ -4,11 +4,9 @@ let
   cfg = config.lemonix.ssh;
 in
 {
-  options = {
-    lemonix.ssh = {
-      enable = mkEnableOption "ssh";
-      openFirewall = mkEnableOption "the default ports in the firewall for the ssh server";
-    };
+  options.lemonix.ssh = {
+    enable = mkEnableOption "ssh";
+    openFirewall = mkEnableOption "the default ports in the firewall for the ssh server";
   };
 
   config = mkIf cfg.enable {

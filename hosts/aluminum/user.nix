@@ -4,16 +4,12 @@
     ../../modules/nixos/bluetooth.nix
   ];
 
-  programs.librepods.enable = true;
-
-  services = {
-    logind.settings.Login = {
-      HandlePowerKey = "suspend-then-hibernate";
-      HandlePowerKeyLongPress = "poweroff";
-      HandleLidSwitch = "suspend-then-hibernate";
-      HandleLidSwitchExternalPower = "suspend-then-hibernate";
-      HandleLidSwitchDocked = "suspend-then-hibernate";
-    };
+  services.logind.settings.Login = {
+    HandlePowerKey = "suspend-then-hibernate";
+    HandlePowerKeyLongPress = "poweroff";
+    HandleLidSwitch = "suspend-then-hibernate";
+    HandleLidSwitchExternalPower = "suspend-then-hibernate";
+    HandleLidSwitchDocked = "suspend-then-hibernate";
   };
 
   environment.variables = {
@@ -25,8 +21,6 @@
     STEAM_FORCE_DESKTOPUI_SCALING = "2";
   };
 
-  systemd.sleep.settings.Sleep = {
-    HibernateDelaySec = "1.5h";
-  };
+  systemd.sleep.settings.Sleep.HibernateDelaySec = "1.5h";
 }
 

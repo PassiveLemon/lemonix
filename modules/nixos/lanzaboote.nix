@@ -4,15 +4,9 @@ let
   cfg = config.lemonix.lanzaboote;
 in
 {
-  options = {
-    lemonix.lanzaboote = {
-      enable = mkEnableOption "lanzaboote";
-    };
-  };
+  options.lemonix.lanzaboote.enable = mkEnableOption "lanzaboote";
 
-  imports = [
-    inputs.lanzaboote.nixosModules.lanzaboote
-  ];
+  imports = [ inputs.lanzaboote.nixosModules.lanzaboote ];
 
   config = mkIf cfg.enable {
     environment.systemPackages = [ pkgs.sbctl ];

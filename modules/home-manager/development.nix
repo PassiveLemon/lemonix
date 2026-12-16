@@ -22,9 +22,7 @@ in
       ];
 
       xdg = {
-        mimeApps.defaultApplications = {
-          "application/asc" = "ltspice.desktop";
-        };
+        mimeApps.defaultApplications."application/asc" = "ltspice.desktop";
         desktopEntries = {
           "scilab-cli" = {
             name = "Scilab CLI";
@@ -52,14 +50,10 @@ in
       ];
 
       xdg = {
-        mimeApps.defaultApplications = {
-          "text/x-gcode" = "PrusaGcodeviewer.desktop";
-        };
-        desktopEntries = {
-          "PrusaGcodeviewer" = {
-            name = "Prusa GCode viewer";
-            noDisplay = true;
-          };
+        mimeApps.defaultApplications."text/x-gcode" = "PrusaGcodeviewer.desktop";
+        desktopEntries."PrusaGcodeviewer" = {
+          name = "Prusa GCode viewer";
+          noDisplay = true;
         };
       };
     })
@@ -71,15 +65,11 @@ in
       ];
 
       xdg = {
-        mimeApps.defaultApplications = {
-          "x-scheme-handler/unityhub" = "unityhub.desktop";
-        };
-        desktopEntries = {
-          "ALCOM" = { # https://github.com/tauri-apps/tauri/issues/9394
-            name = "ALCOM";
-            icon = "ALCOM";
-            exec = "env WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_COMPOSITING_MODR=1 ALCOM";
-          };
+        mimeApps.defaultApplications."x-scheme-handler/unityhub" = "unityhub.desktop";
+        desktopEntries."ALCOM" = { # https://github.com/tauri-apps/tauri/issues/9394
+          name = "ALCOM";
+          icon = "ALCOM";
+          exec = "env WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_COMPOSITING_MODR=1 ALCOM";
         };
       };
     })
