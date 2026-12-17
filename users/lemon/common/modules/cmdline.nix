@@ -12,20 +12,16 @@
       interactiveShellInit = ''
         set fish_greeting
 
+        set fish_color_host --bold yellow
+        set fish_color_status green
         set fish_color_quote green
-        set fish_color_valid_path --underline blue
+        set fish_color_valid_path --bold blue
         set fish_color_error --bold red
         set fish_color_redirection cyan
+        set fish_color_comment 8c8c8c
+        set fish_color_autosuggestion 8c8c8c
         set fish_color_param aaaaaa
         set fish_color_option aaaaaa
-
-        set hydro_symbol_prompt ">"
-        set hydro_symbol_git_dirty "*"
-        set hydro_color_pwd 61b8ff
-        set hydro_color_git f05d6b
-        set hydro_color_error f05d6b
-        set hydro_color_prompt 93cb6b
-        set hydro_color_duration cd61ec
       '';
       shellAliases = {
         # Core
@@ -54,9 +50,6 @@
         # Other
         dc = "docker compose";
       };
-      plugins = [
-        { name = "hydro"; src = pkgs.fishPlugins.hydro.src; }
-      ];
     };
     git = {
       enable = true;
