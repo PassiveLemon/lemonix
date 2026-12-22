@@ -26,7 +26,7 @@ in
         };
         wivrn = {
           enable = true;
-          package = pkgs.wivrn.override { cudaSupport = true; };
+          package = pkgs.nixpkgs.wivrn.override { cudaSupport = true; };
           openFirewall = false;
           autoStart = true;
           highPriority = true;
@@ -35,13 +35,10 @@ in
             IPC_EXIT_WHEN_IDLE_DELAY_MS = "900000"; # 15 minutes
           };
           steam.importOXRRuntimes = true;
-          config = {
-            enable = true;
-            json = {
-              application = pkgs.wayvr;
-              # openvr-compat-path = "${pkgs.nixpkgs-xr.vapor}/lib/VapoR";
-            };
-          };
+          # config = {
+          #   enable = true;
+          #   json.openvr-compat-path = "${pkgs.nixpkgs-xr.vapor}/lib/VapoR"; # For Blade & Sorcery
+          # };
         };
       };
       environment.sessionVariables.OXR_RECENTER_STAGE = "1";

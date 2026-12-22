@@ -55,8 +55,6 @@ in
         ])
         {
           "application/pdf" = "org.gnome.Papers.desktop";
-          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" = "onlyoffice-desktopeditors.desktop";
-          "application/vnd.openxmlformats-officedocument.wordprocessingml.document" = "onlyoffice-desktopeditors.desktop";
           "application/zip" = "xarchiver.desktop";
           "inode/directory" = "pcmanfm.desktop";
         }

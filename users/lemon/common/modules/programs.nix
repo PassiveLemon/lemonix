@@ -12,14 +12,13 @@ in {
   home.packages = with pkgs; [
     # Data/Transfer
     pcmanfm xarchiver
-    localsend #filezilla # Segmentation fault signal terminated program cc1plus
+    localsend filezilla
     # Office/Development
-    onlyoffice-desktopeditors
-    onlyoffice-documentserver
+    libreoffice
     drawio
     # Audio/Music
     pwvucontrol crosspipe
-    feishin
+    tauon
     # Image/Video
     loupe flameshot papers drawy gimp
     celluloid kdePackages.kdenlive
@@ -115,6 +114,7 @@ in {
             "browser.newtabpage.activity-stream.feeds.telemetry"
             "browser.tabs.groups.enabled"
             "browser.tabs.splitView.enabled"
+            "browser.nova.enabled"
             "datareporting.healthreport.uploadEnabled"
             "extensions.pocket.enabled"
             "layers.acceleration.disabled"

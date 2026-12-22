@@ -9,24 +9,9 @@ local audio = wp.audio
 local cached_speaker = audio.default_speaker
 local cached_microphone = audio.default_microphone
 
-local function focus_steam()
-  for _, c in ipairs(client.get()) do
-    if c.class == "steam" and c.name:match("^Steam$") then
-      local s = c.screen
-      local t = c.first_tag
-      if s and t then
-        awful.screen.focus(s)
-        t:view_only()
-      end
-      break
-    end
-  end
-end
-
 local function wivrn_connected()
   awful.spawn("systemctl --user stop picom")
   awful.spawn("systemctl --user stop easyeffects")
-  focus_steam()
 end
 
 local function wivrn_disconnected()

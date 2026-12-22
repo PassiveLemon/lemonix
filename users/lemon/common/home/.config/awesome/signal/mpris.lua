@@ -101,7 +101,7 @@ local art_image_player_lookup = {
   ["firefox"] = false,
   ["tauon"] = {
     cache = h.join_path(os.getenv("HOME"), "/.cache/TauonMusicBox/export/"),
-    pattern = "/(.*)",
+    pattern = "/([%w%.]+)$",
   },
   ["spotify"] = true,
 }
@@ -118,7 +118,7 @@ local function art_image_handler(p_name, pm)
     fetch_art_image(nil, trim, pm)
   else
     local cache = p_lookup.cache or ""
-    local trim = cache:match(p_lookup.pattern)
+    local trim = pm.media.art_url:match(p_lookup.pattern)
     fetch_art_image(cache, trim, pm)
   end
 end
@@ -146,9 +146,9 @@ local function set_global_player()
     -- Handle firefox differently, only show if media is playing. This allows media control, but won't let it take complete control
     if p and pm and ((pm.player.status == "PLAYING") or (p_name ~= "firefox")) then
       -- Pause the current global player before switching
-      if p_g and (p_g ~= p) then
-        p_g:pause()
-      end
+      -- if p_g and (p_g ~= p) then
+      --   p_g:pause()
+      -- end
       players["global"] = p
       metadata["global"] = pm
       break
