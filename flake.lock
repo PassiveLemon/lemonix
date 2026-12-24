@@ -223,11 +223,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796824182,
-        "narHash": "sha256-qTcxeYKY0shd0HWjOP88jnBXWrJ2q3lCylUaid4OXX8=",
+        "lastModified": 1798092273,
+        "narHash": "sha256-lk/aTxICPjwUZpYL5A10PBUMGah2gBJ80ZgoDutz+xI=",
         "owner": "passivelemon",
         "repo": "lemonake",
-        "rev": "9cf155dfb52e3ffd9e9b7669ee57612ba1e43d44",
+        "rev": "8b807dbf919117160db49819cef82e3e161418bc",
         "type": "github"
       },
       "original": {

@@ -32,15 +32,15 @@
 
   services.easyeffects.enable = true;
 
-  systemd.user.services.nimpad =  {
+  systemd.user.services.cpad =  {
     Unit = {
-      Description = "Nimpad";
+      Description = "Cpad";
       Wants = [ "graphical-session-pre.target" ];
       After = [ "graphical-session-pre.target" ];
     };
     Install.WantedBy = [ "graphical-session.target" ];
     Service = {
-      ExecStart = "${lib.getExe pkgs.lemonake.nimpad} -p=/dev/serial/by-id/usb-Arduino_LLC_Arduino_Micro-if00";
+      ExecStart = "${lib.getExe pkgs.lemonake.cpad} -p /dev/serial/by-id/usb-Arduino_LLC_Arduino_Micro-if00";
       Restart = "on-failure";
       RestartSec = 5;
     };
